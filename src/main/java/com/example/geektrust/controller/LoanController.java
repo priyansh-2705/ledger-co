@@ -6,7 +6,9 @@ import com.example.geektrust.exception.ResourceNotFoundException;
 import com.example.geektrust.service.LoanService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping("/api/loans")
@@ -19,7 +21,7 @@ public class LoanController {
   }
 
   @PostMapping("/create")
-  public ResponseEntity<String> createLoan(@RequestBody LoanRequest request) {
+  public ResponseEntity<String> createLoan(@Valid @RequestBody LoanRequest request) {
     loanService.processLoan(
         request.getBank(),
         request.getBorrower(),
@@ -30,7 +32,7 @@ public class LoanController {
   }
 
   @PostMapping("/payment")
-  public ResponseEntity<String> makePayment(@RequestBody PaymentRequest request) {
+  public ResponseEntity<String> makePayment(@Valid @RequestBody PaymentRequest request) {
     try {
       loanService.processPayment(
           request.getBank(), request.getBorrower(),
@@ -50,5 +52,10 @@ public class LoanController {
     } catch (ResourceNotFoundException e) {
       return new ResponseEntity<>(e.getMessage(), HttpStatus.NOT_FOUND);
     }
+  }
+
+  @ExceptionHandler(MethodArgumentNotValidException.class)
+  public ResponseEntity<String> handleValidationExceptions(MethodArgumentNotValidException ex) {
+    return new ResponseEntity<>("Invalid input parameters provided", HttpStatus.BAD_REQUEST);
   }
 }

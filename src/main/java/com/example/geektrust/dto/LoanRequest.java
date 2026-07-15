@@ -1,11 +1,28 @@
 package com.example.geektrust.dto;
 
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+
 public class LoanRequest {
+  
+  @NotBlank(message = "Bank name cannot be blank")
   private String bank;
+  
+  @NotBlank(message = "Borrower name cannot be blank")
   private String borrower;
-  private int principal;
-  private int years;
-  private int rate;
+  
+  @NotNull(message = "Principal cannot be null")
+  @Min(value = 0, message = "Principal cannot be negative")
+  private Integer principal;
+  
+  @NotNull(message = "Years cannot be null")
+  @Min(value = 0, message = "Years cannot be negative")
+  private Integer years;
+  
+  @NotNull(message = "Rate cannot be null")
+  @Min(value = 0, message = "Rate cannot be negative")
+  private Integer rate;
 
   public String getBank() {
     return bank;
@@ -23,27 +40,27 @@ public class LoanRequest {
     this.borrower = borrower;
   }
 
-  public int getPrincipal() {
+  public Integer getPrincipal() {
     return principal;
   }
 
-  public void setPrincipal(int principal) {
+  public void setPrincipal(Integer principal) {
     this.principal = principal;
   }
 
-  public int getYears() {
+  public Integer getYears() {
     return years;
   }
 
-  public void setYears(int years) {
+  public void setYears(Integer years) {
     this.years = years;
   }
 
-  public int getRate() {
+  public Integer getRate() {
     return rate;
   }
 
-  public void setRate(int rate) {
+  public void setRate(Integer rate) {
     this.rate = rate;
   }
 }
