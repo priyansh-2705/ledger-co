@@ -57,9 +57,9 @@ class LoanControllerTest {
   @Test
   void testCreateLoan_InvalidInput_ReturnsBadRequest() throws Exception {
     LoanRequest request = new LoanRequest();
-    request.setBank(""); // BLANK BANK NAME
+    request.setBank("");
     request.setBorrower("Tom");
-    request.setPrincipal(-1000); // NEGATIVE PRINCIPAL
+    request.setPrincipal(-1000);
     request.setYears(5);
     request.setRate(7);
 

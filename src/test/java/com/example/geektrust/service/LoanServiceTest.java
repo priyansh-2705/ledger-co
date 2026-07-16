@@ -98,15 +98,8 @@ class LoanServiceTest {
         PaymentEntity payment = new PaymentEntity(testLoan, 4000, 2);
         when(paymentRepository.findByLoan(testLoan)).thenReturn(Arrays.asList(payment));
 
-        // Checking balance at EMI 2
         String result = loanService.getBalance("AXIS", "Tom", 2);
-        
-        // Expected Math:
-        // Total Amount: 20250
-        // EMI Amount: 338
-        // At EMI 2: Paid = (2 * 338) + 4000 = 4676
-        // Remaining = 20250 - 4676 = 15574
-        // Remaining EMIs = ceil(15574 / 338) = 47
+
         assertEquals("AXIS Tom 4676 47", result);
     }
 
@@ -114,18 +107,12 @@ class LoanServiceTest {
     void testGetBalance_Success_Overpayment() {
         when(loanRepository.findByBankNameAndBorrowerName("AXIS", "Tom"))
                 .thenReturn(Optional.of(testLoan));
-                
-        // User pays 50000 (which is way more than the 20250 total balance)
+
         PaymentEntity payment = new PaymentEntity(testLoan, 50000, 2);
         when(paymentRepository.findByLoan(testLoan)).thenReturn(Arrays.asList(payment));
 
-        // Checking balance at EMI 2
         String result = loanService.getBalance("AXIS", "Tom", 2);
-        
-        // Expected Math: 
-        // Total Amount: 20250
-        // amountPaid should cap at 20250, preventing negative remaining balance.
-        // Remaining EMIs should be 0.
+
         assertEquals("AXIS Tom 20250 0", result);
     }
 
